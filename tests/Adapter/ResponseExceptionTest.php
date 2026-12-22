@@ -25,7 +25,7 @@ class ResponseExceptionTest extends TestCase
     public function testFromRequestExceptionEmptyContentType()
     {
         $resp = new Response(404);
-        $reqErr = new RequestException('foo', new Request('GET', '/test'), $resp);
+        $reqErr = RequestException::create(new Request('GET', '/test'), $resp);
         $respErr = ResponseException::fromRequestException($reqErr);
 
         $this->assertInstanceOf(ResponseException::class, $respErr);
@@ -38,7 +38,7 @@ class ResponseExceptionTest extends TestCase
     public function testFromRequestExceptionUnknownContentType()
     {
         $resp = new Response(404, ['Content-Type' => ['application/octet-stream']]);
-        $reqErr = new RequestException('foo', new Request('GET', '/test'), $resp);
+        $reqErr = RequestException::create(new Request('GET', '/test'), $resp);
         $respErr = ResponseException::fromRequestException($reqErr);
 
         $this->assertInstanceOf(ResponseException::class, $respErr);
@@ -50,7 +50,7 @@ class ResponseExceptionTest extends TestCase
     public function testFromRequestExceptionJSONDecodeError()
     {
         $resp = new Response(404, ['Content-Type' => ['application/json; charset=utf-8']], '[what]');
-        $reqErr = new RequestException('foo', new Request('GET', '/test'), $resp);
+        $reqErr = RequestException::create(new Request('GET', '/test'), $resp);
         $respErr = ResponseException::fromRequestException($reqErr);
 
         $this->assertInstanceOf(ResponseException::class, $respErr);
@@ -70,7 +70,7 @@ class ResponseExceptionTest extends TestCase
         }';
 
         $resp = new Response(404, ['Content-Type' => ['application/json; charset=utf-8']], $body);
-        $reqErr = new RequestException('foo', new Request('GET', '/test'), $resp);
+        $reqErr = RequestException::create(new Request('GET', '/test'), $resp);
         $respErr = ResponseException::fromRequestException($reqErr);
 
         $this->assertInstanceOf(ResponseException::class, $respErr);
